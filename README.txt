@@ -1,1 +1,1 @@
-sarjana birokrat keparat
+ Birokrat kampus keparat!
