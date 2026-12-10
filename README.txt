@@ -1,1 +1,1 @@
- Birokrat kampus keparat!
+Semoga nasimu selalu hangat, ice cream mu selalu dingin, shope dan tiktokmu selalu gratis ongkir, semoga traffic light selalu berwarna hijau saat kamu melintas, ga macet dan kehujanan kalo lagi dijalan, ga pernah ketinggalan barang kalo lagi buru" ga ngantri kalo lagi jajan dan ngisi bensin, semoga kamu ga pernah merasa kekurangan, dilancarkan rezeki dan semoga kamu dikelilingi orang" yg baik sama kamu yaa, dan semoga disetiap kebingunganmu ada seseorang yg membantumu..
