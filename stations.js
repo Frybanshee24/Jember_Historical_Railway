@@ -65,17 +65,217 @@ Press Enter twice to start a second paragraph. You can add a link like this: [Wi
         buttonLink: "https://id.wikipedia.org/wiki/Stasiun_Rambipuji",
     },
 
+    // ================= GEREJA =================
+    "Gereja Katolik Paroki Santo Yusup": {
+        title: "Gereja Katolik Paroki Santo Yusup",
+        photo: "",   // e.g. "foto-stasiun/gereja-katolik-paroki-santo-yusup.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Gereja Katolik Paroki Santo Yusup here.
 
-    // ---------- PLACE 2 (copy this block for every new place) ----------
-    // Remove the two slashes // at the start of each line below to switch it on.
-    // The name here is a church that exists in your table.
-    //
-    // "GKJW rejoagung": {
-    //     title: "GKJW Rejoagung",
-    //     photo: "foto-stasiun/gkjw-rejoagung.jpg",
-    //     text: `Write about the church here.`,
-    //     buttonText: "Baca lebih Lanjut",
-    //     buttonLink: "https://your-link-here.com",
-    // },
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Gereja Katolik Paroki Santo Yohanes Penginjil": {
+        title: "Gereja Katolik Paroki Santo Yohanes Penginjil",
+        photo: "",   // e.g. "foto-stasiun/gereja-katolik-paroki-santo-yohanes-penginjil.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Gereja Katolik Paroki Santo Yohanes Penginjil here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "GKJW rejoagung": {
+        title: "GKJW rejoagung",
+        photo: "",   // e.g. "foto-stasiun/gkjw-rejoagung.jpg"  (leave "" for no photo yet)
+        text: `Write the description of GKJW rejoagung here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+
+    // ================= STASIUN =================
+    "Stasiun Bondowoso": {
+        title: "Stasiun Bondowoso",
+        photo: "",   // e.g. "foto-stasiun/stasiun-bondowoso.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Stasiun Bondowoso here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+
+    // ================= KANTOR =================
+    "Kantor Pos Jember": {
+        title: "Kantor Pos Jember",
+        photo: "",   // e.g. "foto-stasiun/kantor-pos-jember.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Kantor Pos Jember here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Kantor Pos Prajekan": {
+        title: "Kantor Pos Prajekan",
+        photo: "",   // e.g. "foto-stasiun/kantor-pos-prajekan.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Kantor Pos Prajekan here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Kantor Pos Bondowoso": {
+        title: "Kantor Pos Bondowoso",
+        photo: "",   // e.g. "foto-stasiun/kantor-pos-bondowoso.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Kantor Pos Bondowoso here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Kantor Bupati Bondowoso": {
+        title: "Kantor Bupati Bondowoso",
+        photo: "",   // e.g. "foto-stasiun/kantor-bupati-bondowoso.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Kantor Bupati Bondowoso here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Pendapa Raden Bagus Assra Bupati": {
+        title: "Pendapa Raden Bagus Assra Bupati",
+        photo: "",   // e.g. "foto-stasiun/pendapa-raden-bagus-assra-bupati.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Pendapa Raden Bagus Assra Bupati here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+
+    // ================= PERKEBUNAN =================
+    "Pabrik Utama PDP Sumber Wadung": {
+        title: "Pabrik Utama PDP Sumber Wadung",
+        photo: "",   // e.g. "foto-stasiun/pabrik-utama-pdp-sumber-wadung.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Pabrik Utama PDP Sumber Wadung here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "PTPN XII (Perkebunan Pancur Anggrek)": {
+        title: "PTPN XII (Perkebunan Pancur Anggrek)",
+        photo: "",   // e.g. "foto-stasiun/ptpn-xii-perkebunan-pancur-anggrek.jpg"  (leave "" for no photo yet)
+        text: `Write the description of PTPN XII (Perkebunan Pancur Anggrek) here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Pabrik Gula Goenoengsari": {
+        title: "Pabrik Gula Goenoengsari",
+        photo: "",   // e.g. "foto-stasiun/pabrik-gula-goenoengsari.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Pabrik Gula Goenoengsari here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Pabrik Gula Tangarang": {
+        title: "Pabrik Gula Tangarang",
+        photo: "",   // e.g. "foto-stasiun/pabrik-gula-tangarang.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Pabrik Gula Tangarang here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+
+    // ================= REKREASI =================
+    "Pemandian Kebon Agung": {
+        title: "Pemandian Kebon Agung",
+        photo: "",   // e.g. "foto-stasiun/pemandian-kebon-agung.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Pemandian Kebon Agung here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Pemandian Tasnan": {
+        title: "Pemandian Tasnan",
+        photo: "",   // e.g. "foto-stasiun/pemandian-tasnan.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Pemandian Tasnan here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Kolam Renang Rembangan": {
+        title: "Kolam Renang Rembangan",
+        photo: "",   // e.g. "foto-stasiun/kolam-renang-rembangan.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Kolam Renang Rembangan here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "Hotel Palm Bondowoso": {
+        title: "Hotel Palm Bondowoso",
+        photo: "",   // e.g. "foto-stasiun/hotel-palm-bondowoso.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Hotel Palm Bondowoso here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+    "New Catimore Heritage": {
+        title: "New Catimore Heritage",
+        photo: "",   // e.g. "foto-stasiun/new-catimore-heritage.jpg"  (leave "" for no photo yet)
+        text: `Write the description of New Catimore Heritage here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+
+    // ================= PENDIDIKAN =================
+    "SMP Negeri 10 Jember": {
+        title: "SMP Negeri 10 Jember",
+        photo: "",   // e.g. "foto-stasiun/smp-negeri-10-jember.jpg"  (leave "" for no photo yet)
+        text: `Write the description of SMP Negeri 10 Jember here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
+
+
+    // ================= LAINNYA =================
+    "Menara Air Pasar Tanjung": {
+        title: "Menara Air Pasar Tanjung",
+        photo: "",   // e.g. "foto-stasiun/menara-air-pasar-tanjung.jpg"  (leave "" for no photo yet)
+        text: `Write the description of Menara Air Pasar Tanjung here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        buttonText: "Baca lebih Lanjut",
+        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+    },
 
 };
