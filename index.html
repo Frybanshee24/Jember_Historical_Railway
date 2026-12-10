@@ -14,7 +14,7 @@
         <link rel="stylesheet" href="css/leaflet-measure.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
         <style>
         :root {
             --paper: #EEE4C8;
@@ -85,6 +85,7 @@
             font-family: 'IBM Plex Sans', sans-serif;
             color: var(--ink);
         }
+        .embedded-layer-tree.leaflet-control-layers { align-items: stretch !important; padding: 0 !important; }
         .embedded-layer-tree ul { padding-left: 16px; }
         .embedded-layer-tree label { font-size: 13.5px; }
         .embedded-layer-tree b {
@@ -103,16 +104,17 @@
         .embedded-layer-tree img { vertical-align: middle; margin-right: 4px; }
         .leaflet-control-search { border-radius: 8px !important; font-family: 'IBM Plex Sans', sans-serif !important; }
 
-        /* Station detail panel */
-        .sidebar-default { display: flex; flex-direction: column; height: 100%; }
+        /* ===== Station detail panel (the dark green one) ===== */
+        .sidebar { transition: width 0.3s ease; }
+        .sidebar.showing-station { width: 408px; }
+        .sidebar-default { display: flex; flex-direction: column; flex: 1 0 auto; }
         .station-panel {
             display: none;
             flex-direction: column;
-            height: 100%;
-            background: #2E3F32;
-            color: rgba(255,255,255,0.94);
-            padding: 24px 22px 32px;
-            overflow-y: auto;
+            flex: 1 0 auto;
+            background: #35493B;
+            color: #F4F1E4;
+            padding: 18px 20px 32px;
         }
         .sidebar.showing-station .sidebar-default { display: none; }
         .sidebar.showing-station .station-panel { display: flex; }
@@ -120,46 +122,66 @@
             align-self: flex-start;
             background: none;
             border: none;
-            color: rgba(255,255,255,0.75);
+            color: rgba(244,241,228,0.7);
             font-family: 'IBM Plex Sans', sans-serif;
             font-size: 12.5px;
-            letter-spacing: 0.02em;
             cursor: pointer;
             padding: 4px 0;
-            margin-bottom: 18px;
+            margin-bottom: 10px;
         }
         .station-panel-close:hover { color: #fff; text-decoration: underline; }
         .station-panel h2 {
-            font-family: 'Spectral', serif;
-            font-weight: 600;
-            font-size: 27px;
-            color: #F3EEDB;
-            margin: 0 0 18px;
-            line-height: 1.2;
+            font-family: 'Instrument Serif', 'Spectral', serif;
+            font-weight: 400;
+            font-size: 46px;
+            line-height: 1.02;
+            letter-spacing: -0.01em;
+            color: #fff;
+            margin: 0 0 16px;
         }
         .station-panel-photo { margin-bottom: 18px; }
         .station-panel-photo img {
             width: 100%;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
             display: block;
-            border: 1px solid rgba(255,255,255,0.25);
-            border-radius: 2px;
+            border-radius: 26px;
         }
         .station-panel-photo-placeholder {
-            border: 1px dashed rgba(255,255,255,0.3);
-            padding: 32px 12px;
+            border: 1px dashed rgba(244,241,228,0.35);
+            border-radius: 26px;
+            padding: 56px 16px;
             text-align: center;
-            font-size: 12px;
-            color: rgba(255,255,255,0.5);
-            border-radius: 2px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: rgba(244,241,228,0.6);
         }
-        .station-panel-body { font-size: 13.5px; line-height: 1.75; }
+        .station-panel-body { font-size: 14px; line-height: 1.8; padding: 0 4px; }
         .station-panel-body p { margin: 0 0 14px; }
-        .station-panel-body a { color: #F3EEDB; text-decoration: underline; }
-        .station-panel-body a:hover { color: #fff; }
+        .station-panel a { color: #fff !important; text-decoration: underline; }
+        .station-panel a:hover { color: #E8D9A8 !important; }
+        .station-panel-footer { margin-top: auto; padding-top: 28px; text-align: center; }
+        .station-panel-footer:empty { display: none; }
+        .station-panel-button {
+            display: inline-block;
+            background: #fff;
+            color: #35493B;
+            font-family: 'Spectral', serif;
+            font-weight: 700;
+            font-size: 20px;
+            padding: 18px 44px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .station-panel .station-panel-button, .station-panel .station-panel-button:hover { color: #35493B !important; text-decoration: none; }
+        .station-panel-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
         @media (max-width: 720px) {
             .app-shell { flex-direction: column; }
             .sidebar { width: 100%; max-height: 42vh; border-right: none; border-bottom: 1px solid var(--border); }
-            #map { height: 58vh; }
+            .sidebar.showing-station { width: 100%; max-height: 62vh; }
+            .station-panel h2 { font-size: 38px; }
+            #map { height: auto; flex: 1; min-height: 0; }
         }
         </style>
         <title>Jember Railway Heritage Map</title>
@@ -179,6 +201,7 @@
                     <h2 id="stationPanelTitle"></h2>
                     <div class="station-panel-photo" id="stationPanelPhoto"></div>
                     <div class="station-panel-body" id="stationPanelBody"></div>
+                    <div class="station-panel-footer" id="stationPanelFooter"></div>
                 </div>
             </aside>
             <div id="map">
@@ -196,15 +219,16 @@
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
         <script src="js/leaflet-measure.js"></script>
-        <script src="data/RailwayDisusedStationJemberdisusedrailway_station_11.js"></script>
-        <script src="data/RailwayDisusedJemberrailway_disused_12.js"></script>
-        <script src="data/RailwayAbandonedJemberrailway_abandoned_13.js"></script>
-        <script src="data/RailwayStationJemberrailway_station_14.js"></script>
-        <script src="data/RailwayRailJemberrailway_rail_15.js"></script>
+        <script src="data/RelHistoris_11.js"></script>
+        <script src="data/StasiunHistoris_12.js"></script>
+        <script src="data/StasiunAktif_13.js"></script>
+        <script src="data/JalurAktif_14.js"></script>
+        <script src="data/Arsitektur_15.js"></script>
+        <script src="stations.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        })
+        }).fitBounds([[-8.109675334459823,113.67075181687377],[-7.89789983903295,113.94326495433575]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -295,9 +319,6 @@
         document.getElementsByClassName('leaflet-control-measure-toggle')[0].className += ' fas fa-ruler';
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
-            if (bounds_group.getLayers().length) {
-                map.fitBounds(bounds_group.getBounds());
-            }
         }
         map.createPane('pane_OSMStandard_0');
         map.getPane('pane_OSMStandard_0').style.zIndex = 400;
@@ -312,97 +333,193 @@
         });
         layer_OSMStandard_0;
         map.addLayer(layer_OSMStandard_0);
-        map.createPane('pane_Besuki_1');
-        map.getPane('pane_Besuki_1').style.zIndex = 401;
-        var img_Besuki_1 = 'data/Besuki_1.png';
-        var img_bounds_Besuki_1 = [[-8.961122641200724,112.69464914748151],[-7.259195580215688,114.33344979763775]];
-        var layer_Besuki_1 = new L.imageOverlay(img_Besuki_1,
-                                              img_bounds_Besuki_1,
-                                              {pane: 'pane_Besuki_1'});
-        bounds_group.addLayer(layer_Besuki_1);
-        map.addLayer(layer_Besuki_1);
-        map.createPane('pane_Jubung_2');
-        map.getPane('pane_Jubung_2').style.zIndex = 402;
-        var img_Jubung_2 = 'data/Jubung_2.png';
-        var img_bounds_Jubung_2 = [[-8.227187833556668,113.59124070081614],[-8.127791930198931,113.68420483898596]];
-        var layer_Jubung_2 = new L.imageOverlay(img_Jubung_2,
-                                              img_bounds_Jubung_2,
-                                              {pane: 'pane_Jubung_2'});
-        bounds_group.addLayer(layer_Jubung_2);
-        map.addLayer(layer_Jubung_2);
-        map.createPane('pane_Tamansari_3');
-        map.getPane('pane_Tamansari_3').style.zIndex = 403;
-        var img_Tamansari_3 = 'data/Tamansari_3.png';
-        var img_bounds_Tamansari_3 = [[-8.38031453451937,113.45425476212638],[-8.228142743103772,113.58158073449732]];
-        var layer_Tamansari_3 = new L.imageOverlay(img_Tamansari_3,
-                                              img_bounds_Tamansari_3,
-                                              {pane: 'pane_Tamansari_3'});
-        bounds_group.addLayer(layer_Tamansari_3);
-        map.addLayer(layer_Tamansari_3);
-        map.createPane('pane_Jember_4');
-        map.getPane('pane_Jember_4').style.zIndex = 404;
-        var img_Jember_4 = 'data/Jember_4.png';
-        var img_bounds_Jember_4 = [[-8.22713135771122,113.64973792118319],[-8.126597797888818,113.74007838064529]];
-        var layer_Jember_4 = new L.imageOverlay(img_Jember_4,
-                                              img_bounds_Jember_4,
-                                              {pane: 'pane_Jember_4'});
-        bounds_group.addLayer(layer_Jember_4);
-        map.addLayer(layer_Jember_4);
-        map.createPane('pane_Arjasa_5');
-        map.getPane('pane_Arjasa_5').style.zIndex = 405;
-        var img_Arjasa_5 = 'data/Arjasa_5.png';
-        var img_bounds_Arjasa_5 = [[-8.203211347859375,113.70377999534291],[-8.062011845012952,113.82966749822603]];
-        var layer_Arjasa_5 = new L.imageOverlay(img_Arjasa_5,
-                                              img_bounds_Arjasa_5,
-                                              {pane: 'pane_Arjasa_5'});
-        bounds_group.addLayer(layer_Arjasa_5);
-        map.addLayer(layer_Arjasa_5);
-        map.createPane('pane_Rambipuji_6');
-        map.getPane('pane_Rambipuji_6').style.zIndex = 406;
-        var img_Rambipuji_6 = 'data/Rambipuji_6.png';
-        var img_bounds_Rambipuji_6 = [[-8.284697162734659,113.53775523452826],[-8.145494271231323,113.66182944605491]];
-        var layer_Rambipuji_6 = new L.imageOverlay(img_Rambipuji_6,
-                                              img_bounds_Rambipuji_6,
-                                              {pane: 'pane_Rambipuji_6'});
-        bounds_group.addLayer(layer_Rambipuji_6);
-        map.addLayer(layer_Rambipuji_6);
-        map.createPane('pane_Bangsalsari_7');
-        map.getPane('pane_Bangsalsari_7').style.zIndex = 407;
-        var img_Bangsalsari_7 = 'data/Bangsalsari_7.png';
-        var img_bounds_Bangsalsari_7 = [[-8.286026454821773,113.45361858294537],[-8.145104526866803,113.57985608348038]];
-        var layer_Bangsalsari_7 = new L.imageOverlay(img_Bangsalsari_7,
-                                              img_bounds_Bangsalsari_7,
-                                              {pane: 'pane_Bangsalsari_7'});
-        bounds_group.addLayer(layer_Bangsalsari_7);
-        map.addLayer(layer_Bangsalsari_7);
-        map.createPane('pane_Sukowono_8');
-        map.getPane('pane_Sukowono_8').style.zIndex = 408;
-        var img_Sukowono_8 = 'data/Sukowono_8.png';
-        var img_bounds_Sukowono_8 = [[-8.10962636687761,113.76878091671605],[-8.00949689692843,113.85997337120784]];
-        var layer_Sukowono_8 = new L.imageOverlay(img_Sukowono_8,
-                                              img_bounds_Sukowono_8,
-                                              {pane: 'pane_Sukowono_8'});
-        bounds_group.addLayer(layer_Sukowono_8);
-        map.addLayer(layer_Sukowono_8);
-        map.createPane('pane_Kandangan_9');
-        map.getPane('pane_Kandangan_9').style.zIndex = 409;
-        var img_Kandangan_9 = 'data/Kandangan_9.png';
-        var img_bounds_Kandangan_9 = [[-8.16760732189133,113.35556202219078],[-8.0685249042144,113.4443957873971]];
-        var layer_Kandangan_9 = new L.imageOverlay(img_Kandangan_9,
-                                              img_bounds_Kandangan_9,
-                                              {pane: 'pane_Kandangan_9'});
-        bounds_group.addLayer(layer_Kandangan_9);
-        map.addLayer(layer_Kandangan_9);
-        map.createPane('pane_Tanggul_10');
-        map.getPane('pane_Tanggul_10').style.zIndex = 410;
-        var img_Tanggul_10 = 'data/Tanggul_10.png';
-        var img_bounds_Tanggul_10 = [[-8.28497031738847,113.37156169142355],[-8.145086879443516,113.49662421677638]];
-        var layer_Tanggul_10 = new L.imageOverlay(img_Tanggul_10,
-                                              img_bounds_Tanggul_10,
-                                              {pane: 'pane_Tanggul_10'});
-        bounds_group.addLayer(layer_Tanggul_10);
-        map.addLayer(layer_Tanggul_10);
-        function pop_RailwayDisusedStationJemberdisusedrailway_station_11(feature, layer) {
+        map.createPane('pane_Jubung_1');
+        map.getPane('pane_Jubung_1').style.zIndex = 401;
+        var img_Jubung_1 = 'data/Jubung_1.webp';
+        var img_bounds_Jubung_1 = [[-8.227187833556668,113.59124070081614],[-8.127791930198931,113.68420483898596]];
+        var layer_Jubung_1 = new L.imageOverlay(img_Jubung_1,
+                                              img_bounds_Jubung_1,
+                                              {pane: 'pane_Jubung_1'});
+        bounds_group.addLayer(layer_Jubung_1);
+        map.createPane('pane_Tamansari_2');
+        map.getPane('pane_Tamansari_2').style.zIndex = 402;
+        var img_Tamansari_2 = 'data/Tamansari_2.webp';
+        var img_bounds_Tamansari_2 = [[-8.38031453451937,113.45425476212638],[-8.228142743103772,113.58158073449732]];
+        var layer_Tamansari_2 = new L.imageOverlay(img_Tamansari_2,
+                                              img_bounds_Tamansari_2,
+                                              {pane: 'pane_Tamansari_2'});
+        bounds_group.addLayer(layer_Tamansari_2);
+        map.createPane('pane_Jember_3');
+        map.getPane('pane_Jember_3').style.zIndex = 403;
+        var img_Jember_3 = 'data/Jember_3.webp';
+        var img_bounds_Jember_3 = [[-8.22713135771122,113.64973792118319],[-8.126597797888818,113.74007838064529]];
+        var layer_Jember_3 = new L.imageOverlay(img_Jember_3,
+                                              img_bounds_Jember_3,
+                                              {pane: 'pane_Jember_3'});
+        bounds_group.addLayer(layer_Jember_3);
+        map.createPane('pane_Arjasa_4');
+        map.getPane('pane_Arjasa_4').style.zIndex = 404;
+        var img_Arjasa_4 = 'data/Arjasa_4.webp';
+        var img_bounds_Arjasa_4 = [[-8.203211347859375,113.70377999534291],[-8.062011845012952,113.82966749822603]];
+        var layer_Arjasa_4 = new L.imageOverlay(img_Arjasa_4,
+                                              img_bounds_Arjasa_4,
+                                              {pane: 'pane_Arjasa_4'});
+        bounds_group.addLayer(layer_Arjasa_4);
+        map.createPane('pane_Rambipuji_5');
+        map.getPane('pane_Rambipuji_5').style.zIndex = 405;
+        var img_Rambipuji_5 = 'data/Rambipuji_5.webp';
+        var img_bounds_Rambipuji_5 = [[-8.284697162734659,113.53775523452826],[-8.145494271231323,113.66182944605491]];
+        var layer_Rambipuji_5 = new L.imageOverlay(img_Rambipuji_5,
+                                              img_bounds_Rambipuji_5,
+                                              {pane: 'pane_Rambipuji_5'});
+        bounds_group.addLayer(layer_Rambipuji_5);
+        map.createPane('pane_Bangsalsari_6');
+        map.getPane('pane_Bangsalsari_6').style.zIndex = 406;
+        var img_Bangsalsari_6 = 'data/Bangsalsari_6.webp';
+        var img_bounds_Bangsalsari_6 = [[-8.286026454821773,113.45361858294537],[-8.145104526866803,113.57985608348038]];
+        var layer_Bangsalsari_6 = new L.imageOverlay(img_Bangsalsari_6,
+                                              img_bounds_Bangsalsari_6,
+                                              {pane: 'pane_Bangsalsari_6'});
+        bounds_group.addLayer(layer_Bangsalsari_6);
+        map.createPane('pane_Sukowono_7');
+        map.getPane('pane_Sukowono_7').style.zIndex = 407;
+        var img_Sukowono_7 = 'data/Sukowono_7.webp';
+        var img_bounds_Sukowono_7 = [[-8.10962636687761,113.76878091671605],[-8.00949689692843,113.85997337120784]];
+        var layer_Sukowono_7 = new L.imageOverlay(img_Sukowono_7,
+                                              img_bounds_Sukowono_7,
+                                              {pane: 'pane_Sukowono_7'});
+        bounds_group.addLayer(layer_Sukowono_7);
+        map.createPane('pane_Kandangan_8');
+        map.getPane('pane_Kandangan_8').style.zIndex = 408;
+        var img_Kandangan_8 = 'data/Kandangan_8.webp';
+        var img_bounds_Kandangan_8 = [[-8.16760732189133,113.35556202219078],[-8.0685249042144,113.4443957873971]];
+        var layer_Kandangan_8 = new L.imageOverlay(img_Kandangan_8,
+                                              img_bounds_Kandangan_8,
+                                              {pane: 'pane_Kandangan_8'});
+        bounds_group.addLayer(layer_Kandangan_8);
+        map.createPane('pane_Tanggul_9');
+        map.getPane('pane_Tanggul_9').style.zIndex = 409;
+        var img_Tanggul_9 = 'data/Tanggul_9.webp';
+        var img_bounds_Tanggul_9 = [[-8.28497031738847,113.37156169142355],[-8.145086879443516,113.49662421677638]];
+        var layer_Tanggul_9 = new L.imageOverlay(img_Tanggul_9,
+                                              img_bounds_Tanggul_9,
+                                              {pane: 'pane_Tanggul_9'});
+        bounds_group.addLayer(layer_Tanggul_9);
+        map.createPane('pane_Besuki_10');
+        map.getPane('pane_Besuki_10').style.zIndex = 410;
+        var img_Besuki_10 = 'data/Besuki_10.webp';
+        var img_bounds_Besuki_10 = [[-8.961122641200724,112.69464914748151],[-7.259195580215688,114.33344979763775]];
+        var layer_Besuki_10 = new L.imageOverlay(img_Besuki_10,
+                                              img_bounds_Besuki_10,
+                                              {pane: 'pane_Besuki_10'});
+        bounds_group.addLayer(layer_Besuki_10);
+        function pop_RelHistoris_11(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['full_id'] !== null ? autolinker.link(String(feature.properties['full_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['osm_id'] !== null ? autolinker.link(String(feature.properties['osm_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['osm_type'] !== null ? autolinker.link(String(feature.properties['osm_type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['railway'] !== null ? autolinker.link(String(feature.properties['railway']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['service'] !== null ? autolinker.link(String(feature.properties['service']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['bridge'] !== null ? autolinker.link(String(feature.properties['bridge']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['operator'] !== null ? autolinker.link(String(feature.properties['operator']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['wikipedia'] !== null ? autolinker.link(String(feature.properties['wikipedia']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['wikidata'] !== null ? autolinker.link(String(feature.properties['wikidata']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['electrified'] !== null ? autolinker.link(String(feature.properties['electrified']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['usage'] !== null ? autolinker.link(String(feature.properties['usage']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['gauge'] !== null ? autolinker.link(String(feature.properties['gauge']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['abandoned:railway'] !== null ? autolinker.link(String(feature.properties['abandoned:railway']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['location'] !== null ? autolinker.link(String(feature.properties['location']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['railway:track_ref'] !== null ? autolinker.link(String(feature.properties['railway:track_ref']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['disused:railway'] !== null ? autolinker.link(String(feature.properties['disused:railway']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['railway:ref'] !== null ? autolinker.link(String(feature.properties['railway:ref']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['maxspeed'] !== null ? autolinker.link(String(feature.properties['maxspeed']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['description'] !== null ? autolinker.link(String(feature.properties['description']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_RelHistoris_11_0() {
+            return {
+                pane: 'pane_RelHistoris_11',
+                opacity: 1,
+                color: 'rgba(229,182,54,1.0)',
+                dashArray: '',
+                lineCap: 'round',
+                lineJoin: 'round',
+                weight: 1.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        map.createPane('pane_RelHistoris_11');
+        map.getPane('pane_RelHistoris_11').style.zIndex = 411;
+        map.getPane('pane_RelHistoris_11').style['mix-blend-mode'] = 'normal';
+        var layer_RelHistoris_11 = new L.geoJson(json_RelHistoris_11, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_RelHistoris_11',
+            layerName: 'layer_RelHistoris_11',
+            pane: 'pane_RelHistoris_11',
+            onEachFeature: pop_RelHistoris_11,
+            style: style_RelHistoris_11_0,
+        });
+        bounds_group.addLayer(layer_RelHistoris_11);
+        map.addLayer(layer_RelHistoris_11);
+        function pop_StasiunHistoris_12(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -460,9 +577,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_RailwayDisusedStationJemberdisusedrailway_station_11_0() {
+        function style_StasiunHistoris_12_0() {
             return {
-                pane: 'pane_RailwayDisusedStationJemberdisusedrailway_station_11',
+                pane: 'pane_StasiunHistoris_12',
                 radius: 4.0,
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
@@ -476,203 +593,26 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_RailwayDisusedStationJemberdisusedrailway_station_11');
-        map.getPane('pane_RailwayDisusedStationJemberdisusedrailway_station_11').style.zIndex = 411;
-        map.getPane('pane_RailwayDisusedStationJemberdisusedrailway_station_11').style['mix-blend-mode'] = 'normal';
-        var layer_RailwayDisusedStationJemberdisusedrailway_station_11 = new L.geoJson(json_RailwayDisusedStationJemberdisusedrailway_station_11, {
+        map.createPane('pane_StasiunHistoris_12');
+        map.getPane('pane_StasiunHistoris_12').style.zIndex = 412;
+        map.getPane('pane_StasiunHistoris_12').style['mix-blend-mode'] = 'normal';
+        var layer_StasiunHistoris_12 = new L.geoJson(json_StasiunHistoris_12, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_RailwayDisusedStationJemberdisusedrailway_station_11',
-            layerName: 'layer_RailwayDisusedStationJemberdisusedrailway_station_11',
-            pane: 'pane_RailwayDisusedStationJemberdisusedrailway_station_11',
-            onEachFeature: pop_RailwayDisusedStationJemberdisusedrailway_station_11,
+            dataVar: 'json_StasiunHistoris_12',
+            layerName: 'layer_StasiunHistoris_12',
+            pane: 'pane_StasiunHistoris_12',
+            onEachFeature: pop_StasiunHistoris_12,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_RailwayDisusedStationJemberdisusedrailway_station_11_0(feature));
+                return L.circleMarker(latlng, style_StasiunHistoris_12_0(feature));
             },
         });
-        bounds_group.addLayer(layer_RailwayDisusedStationJemberdisusedrailway_station_11);
-        map.addLayer(layer_RailwayDisusedStationJemberdisusedrailway_station_11);
-        function pop_RailwayDisusedJemberrailway_disused_12(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['full_id'] !== null ? autolinker.link(String(feature.properties['full_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['osm_id'] !== null ? autolinker.link(String(feature.properties['osm_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['osm_type'] !== null ? autolinker.link(String(feature.properties['osm_type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['railway'] !== null ? autolinker.link(String(feature.properties['railway']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['location'] !== null ? autolinker.link(String(feature.properties['location']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['railway:track_ref'] !== null ? autolinker.link(String(feature.properties['railway:track_ref']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['service'] !== null ? autolinker.link(String(feature.properties['service']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['operator'] !== null ? autolinker.link(String(feature.properties['operator']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['wikipedia'] !== null ? autolinker.link(String(feature.properties['wikipedia']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['bridge'] !== null ? autolinker.link(String(feature.properties['bridge']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['wikidata'] !== null ? autolinker.link(String(feature.properties['wikidata']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['usage'] !== null ? autolinker.link(String(feature.properties['usage']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['gauge'] !== null ? autolinker.link(String(feature.properties['gauge']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['electrified'] !== null ? autolinker.link(String(feature.properties['electrified']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['disused:railway'] !== null ? autolinker.link(String(feature.properties['disused:railway']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_RailwayDisusedJemberrailway_disused_12_0() {
-            return {
-                pane: 'pane_RailwayDisusedJemberrailway_disused_12',
-                opacity: 1,
-                color: 'rgba(190,207,80,1.0)',
-                dashArray: '',
-                lineCap: 'round',
-                lineJoin: 'round',
-                weight: 1.0,
-                fillOpacity: 0,
-                interactive: true,
-            }
-        }
-        map.createPane('pane_RailwayDisusedJemberrailway_disused_12');
-        map.getPane('pane_RailwayDisusedJemberrailway_disused_12').style.zIndex = 412;
-        map.getPane('pane_RailwayDisusedJemberrailway_disused_12').style['mix-blend-mode'] = 'normal';
-        var layer_RailwayDisusedJemberrailway_disused_12 = new L.geoJson(json_RailwayDisusedJemberrailway_disused_12, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_RailwayDisusedJemberrailway_disused_12',
-            layerName: 'layer_RailwayDisusedJemberrailway_disused_12',
-            pane: 'pane_RailwayDisusedJemberrailway_disused_12',
-            onEachFeature: pop_RailwayDisusedJemberrailway_disused_12,
-            style: style_RailwayDisusedJemberrailway_disused_12_0,
-        });
-        bounds_group.addLayer(layer_RailwayDisusedJemberrailway_disused_12);
-        map.addLayer(layer_RailwayDisusedJemberrailway_disused_12);
-        function pop_RailwayAbandonedJemberrailway_abandoned_13(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['full_id'] !== null ? autolinker.link(String(feature.properties['full_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['osm_id'] !== null ? autolinker.link(String(feature.properties['osm_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['osm_type'] !== null ? autolinker.link(String(feature.properties['osm_type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['railway'] !== null ? autolinker.link(String(feature.properties['railway']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['service'] !== null ? autolinker.link(String(feature.properties['service']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['bridge'] !== null ? autolinker.link(String(feature.properties['bridge']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['operator'] !== null ? autolinker.link(String(feature.properties['operator']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['wikipedia'] !== null ? autolinker.link(String(feature.properties['wikipedia']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['wikidata'] !== null ? autolinker.link(String(feature.properties['wikidata']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['electrified'] !== null ? autolinker.link(String(feature.properties['electrified']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['usage'] !== null ? autolinker.link(String(feature.properties['usage']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['gauge'] !== null ? autolinker.link(String(feature.properties['gauge']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['abandoned:railway'] !== null ? autolinker.link(String(feature.properties['abandoned:railway']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_RailwayAbandonedJemberrailway_abandoned_13_0() {
-            return {
-                pane: 'pane_RailwayAbandonedJemberrailway_abandoned_13',
-                opacity: 1,
-                color: 'rgba(141,90,153,1.0)',
-                dashArray: '',
-                lineCap: 'round',
-                lineJoin: 'round',
-                weight: 1.0,
-                fillOpacity: 0,
-                interactive: true,
-            }
-        }
-        map.createPane('pane_RailwayAbandonedJemberrailway_abandoned_13');
-        map.getPane('pane_RailwayAbandonedJemberrailway_abandoned_13').style.zIndex = 413;
-        map.getPane('pane_RailwayAbandonedJemberrailway_abandoned_13').style['mix-blend-mode'] = 'normal';
-        var layer_RailwayAbandonedJemberrailway_abandoned_13 = new L.geoJson(json_RailwayAbandonedJemberrailway_abandoned_13, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_RailwayAbandonedJemberrailway_abandoned_13',
-            layerName: 'layer_RailwayAbandonedJemberrailway_abandoned_13',
-            pane: 'pane_RailwayAbandonedJemberrailway_abandoned_13',
-            onEachFeature: pop_RailwayAbandonedJemberrailway_abandoned_13,
-            style: style_RailwayAbandonedJemberrailway_abandoned_13_0,
-        });
-        bounds_group.addLayer(layer_RailwayAbandonedJemberrailway_abandoned_13);
-        map.addLayer(layer_RailwayAbandonedJemberrailway_abandoned_13);
-        function pop_RailwayStationJemberrailway_station_14(feature, layer) {
+        bounds_group.addLayer(layer_StasiunHistoris_12);
+        function pop_StasiunAktif_13(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -754,9 +694,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_RailwayStationJemberrailway_station_14_0() {
+        function style_StasiunAktif_13_0() {
             return {
-                pane: 'pane_RailwayStationJemberrailway_station_14',
+                pane: 'pane_StasiunAktif_13',
                 radius: 4.0,
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
@@ -770,27 +710,27 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_RailwayStationJemberrailway_station_14');
-        map.getPane('pane_RailwayStationJemberrailway_station_14').style.zIndex = 414;
-        map.getPane('pane_RailwayStationJemberrailway_station_14').style['mix-blend-mode'] = 'normal';
-        var layer_RailwayStationJemberrailway_station_14 = new L.geoJson(json_RailwayStationJemberrailway_station_14, {
+        map.createPane('pane_StasiunAktif_13');
+        map.getPane('pane_StasiunAktif_13').style.zIndex = 413;
+        map.getPane('pane_StasiunAktif_13').style['mix-blend-mode'] = 'normal';
+        var layer_StasiunAktif_13 = new L.geoJson(json_StasiunAktif_13, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_RailwayStationJemberrailway_station_14',
-            layerName: 'layer_RailwayStationJemberrailway_station_14',
-            pane: 'pane_RailwayStationJemberrailway_station_14',
-            onEachFeature: pop_RailwayStationJemberrailway_station_14,
+            dataVar: 'json_StasiunAktif_13',
+            layerName: 'layer_StasiunAktif_13',
+            pane: 'pane_StasiunAktif_13',
+            onEachFeature: pop_StasiunAktif_13,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_RailwayStationJemberrailway_station_14_0(feature));
+                return L.circleMarker(latlng, style_StasiunAktif_13_0(feature));
             },
         });
-        bounds_group.addLayer(layer_RailwayStationJemberrailway_station_14);
-        map.addLayer(layer_RailwayStationJemberrailway_station_14);
-        function pop_RailwayRailJemberrailway_rail_15(feature, layer) {
+        bounds_group.addLayer(layer_StasiunAktif_13);
+        map.addLayer(layer_StasiunAktif_13);
+        function pop_JalurAktif_14(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -857,9 +797,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_RailwayRailJemberrailway_rail_15_0() {
+        function style_JalurAktif_14_0() {
             return {
-                pane: 'pane_RailwayRailJemberrailway_rail_15',
+                pane: 'pane_JalurAktif_14',
                 opacity: 1,
                 color: 'rgba(183,72,75,1.0)',
                 dashArray: '',
@@ -870,131 +810,304 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_RailwayRailJemberrailway_rail_15');
-        map.getPane('pane_RailwayRailJemberrailway_rail_15').style.zIndex = 415;
-        map.getPane('pane_RailwayRailJemberrailway_rail_15').style['mix-blend-mode'] = 'normal';
-        var layer_RailwayRailJemberrailway_rail_15 = new L.geoJson(json_RailwayRailJemberrailway_rail_15, {
+        map.createPane('pane_JalurAktif_14');
+        map.getPane('pane_JalurAktif_14').style.zIndex = 414;
+        map.getPane('pane_JalurAktif_14').style['mix-blend-mode'] = 'normal';
+        var layer_JalurAktif_14 = new L.geoJson(json_JalurAktif_14, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_RailwayRailJemberrailway_rail_15',
-            layerName: 'layer_RailwayRailJemberrailway_rail_15',
-            pane: 'pane_RailwayRailJemberrailway_rail_15',
-            onEachFeature: pop_RailwayRailJemberrailway_rail_15,
-            style: style_RailwayRailJemberrailway_rail_15_0,
+            dataVar: 'json_JalurAktif_14',
+            layerName: 'layer_JalurAktif_14',
+            pane: 'pane_JalurAktif_14',
+            onEachFeature: pop_JalurAktif_14,
+            style: style_JalurAktif_14_0,
         });
-        bounds_group.addLayer(layer_RailwayRailJemberrailway_rail_15);
-        map.addLayer(layer_RailwayRailJemberrailway_rail_15);
-        const url = {"Nominatim OSM": "https://nominatim.openstreetmap.org/search?format=geojson&addressdetails=1&",
-        "France BAN": "https://api-adresse.data.gouv.fr/search/?"}
-        var photonControl = L.control.photon({
-            url: url["Nominatim OSM"],
-            feedbackLabel: '',
-            position: 'topleft',
-            includePosition: true,
-            initial: true,
-            // resultsHandler: myHandler,
-        }).addTo(map);
-        photonControl._container.childNodes[0].style.borderRadius="10px"
-        // Create a variable to store the geoJSON data
-        var x = null;
-        // Create a variable to store the marker
-        var marker = null;
-        // Add an event listener to the Photon control to create a marker from the returned geoJSON data
-        var z = null;
-        photonControl.on('selected', function(e) {
-            console.log(photonControl.search.resultsContainer);
-            if (x != null) {
-                map.removeLayer(obj3.marker);
-                map.removeLayer(x);
+        bounds_group.addLayer(layer_JalurAktif_14);
+        map.addLayer(layer_JalurAktif_14);
+        function pop_Arsitektur_15(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['type'] !== null ? autolinker.link(String(feature.properties['type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Arsitektur_15_0(feature) {
+            switch(String(feature.properties['type'])) {
+                case 'Gereja':
+                    return {
+                pane: 'pane_Arsitektur_15',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,211,50,1.0)',
+                interactive: true,
             }
-            obj2.gcd = e.choice;
-            x = L.geoJSON(obj2.gcd).addTo(map);
-            var label = typeof obj2.gcd.properties.label === 'undefined' ? obj2.gcd.properties.display_name : obj2.gcd.properties.label;
-            obj3.marker = L.marker(x.getLayers()[0].getLatLng()).bindPopup(label).addTo(map);
-            map.setView(x.getLayers()[0].getLatLng(), 17);
-            z = typeof e.choice.properties.label === 'undefined'? e.choice.properties.display_name : e.choice.properties.label;
-            console.log(e);
-            e.target.input.value = z;
+                    break;
+                case 'Kantor':
+                    return {
+                pane: 'pane_Arsitektur_15',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,127,0,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Lainnya':
+                    return {
+                pane: 'pane_Arsitektur_15',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,0,0,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Pendidikan':
+                    return {
+                pane: 'pane_Arsitektur_15',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(206,164,119,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Perkebunan':
+                    return {
+                pane: 'pane_Arsitektur_15',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(191,240,56,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Rekreasi':
+                    return {
+                pane: 'pane_Arsitektur_15',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(202,85,198,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Stasiun':
+                    return {
+                pane: 'pane_Arsitektur_15',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,5,255,1.0)',
+                interactive: true,
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane_Arsitektur_15',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(223,129,149,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Arsitektur_15');
+        map.getPane('pane_Arsitektur_15').style.zIndex = 415;
+        map.getPane('pane_Arsitektur_15').style['mix-blend-mode'] = 'normal';
+        var layer_Arsitektur_15 = new L.geoJson(json_Arsitektur_15, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Arsitektur_15',
+            layerName: 'layer_Arsitektur_15',
+            pane: 'pane_Arsitektur_15',
+            onEachFeature: pop_Arsitektur_15,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_Arsitektur_15_0(feature));
+            },
         });
-        var search = document.getElementsByClassName("leaflet-photon leaflet-control")[0];
-        search.classList.add("leaflet-control-search")
-        search.style.display = "flex";
-        search.style.backgroundColor="rgba(255,255,255,0.5)" 
-
-        // Create the new button element
-        var button = document.createElement("div");
-        button.id = "gcd-button-control";
-        button.className = "gcd-gl-btn fa fa-search search-button";
-
-        // Insert the button at the beginning of the search control
-        search.insertBefore(button, search.firstChild);
-        last = search.lastChild;
-        last.style.display = "none";
-        button.addEventListener("click", function (e) {
-            if (last.style.display === "none") {
-                last.style.display = "block";
-            } else {
-                last.style.display = "none";
-            }
-        });
-        // ---- Station detail panel ----
-        // Add one entry per station here. The key must match that station's
-        // exact "name" value from OpenStreetMap (the same name shown in its
-        // default popup). Leave "photo" blank ("") until you have an image.
-        var stationContent = {
-            "Rambipuji": {
-                title: "Stasiun Rambipuji",
-                photo: "",
-                html: "<p>Replace this paragraph with your own write-up of the station: when it was built, its class/type, notable features, and which lines currently or historically served it.</p><p>You can add a second paragraph like this for branch-line history or other notes. Keep citations/sources in your own words rather than copying text directly from Wikipedia or other sites.</p>"
-            }
-            // "Another Station Name": { title: "...", photo: "images/stations/xxx.jpg", html: "<p>...</p>" },
-        };
-
+        bounds_group.addLayer(layer_Arsitektur_15);
+        map.addLayer(layer_Arsitektur_15);
+                // ---- Station detail panel ----
+        // You do NOT need to edit anything in this block.
+        // All the text, photos and button links live in the file stations.js
+        function cleanName(s) {
+            return String(s || '').toLowerCase().replace(/^stasiun\s+/, '').replace(/\s+/g, ' ').trim();
+        }
+        var stationLookup = {};
+        if (typeof stationContent !== 'undefined') {
+            Object.keys(stationContent).forEach(function (key) {
+                stationLookup[cleanName(key)] = stationContent[key];
+            });
+        }
+        function escapeHtml(t) {
+            return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        // blank line = new paragraph, [words](https://link) = clickable link
+        function textToHtml(text) {
+            return String(text || '').trim().split(/\n\s*\n/).filter(function (p) { return p.trim() !== ''; }).map(function (p) {
+                var h = escapeHtml(p.trim()).replace(/\n/g, '<br>');
+                h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+                return '<p>' + h + '</p>';
+            }).join('');
+        }
+        function photoMessage(text) {
+            return '<div class="station-panel-photo-placeholder">' + text + '</div>';
+        }
+        function refreshMapSize() {
+            setTimeout(function () { map.invalidateSize(); }, 330);
+        }
         function openStationPanel(feature) {
             var name = feature && feature.properties ? feature.properties['name'] : null;
-            var data = name ? stationContent[name] : null;
+            var data = name ? stationLookup[cleanName(name)] : null;
             if (!data) { return false; }
             map.closePopup();
-            document.getElementById('stationPanelTitle').textContent = data.title || name;
+            var title = data.title || name;
+            document.getElementById('stationPanelTitle').textContent = title;
+
             var photoEl = document.getElementById('stationPanelPhoto');
+            photoEl.innerHTML = '';
             if (data.photo) {
-                photoEl.innerHTML = '<img src="' + data.photo + '" alt="' + (data.title || name) + '">';
+                var img = document.createElement('img');
+                img.alt = title;
+                img.onerror = function () {
+                    photoEl.innerHTML = photoMessage('Photo not found: ' + escapeHtml(data.photo) + '<br>Check the file name in stations.js');
+                };
+                img.src = encodeURI(data.photo);
+                photoEl.appendChild(img);
             } else {
-                photoEl.innerHTML = '<div class="station-panel-photo-placeholder">Photo not added yet</div>';
+                photoEl.innerHTML = photoMessage('Photo not added yet');
             }
-            document.getElementById('stationPanelBody').innerHTML = data.html || '';
+
+            document.getElementById('stationPanelBody').innerHTML = textToHtml(data.text);
+
+            var footer = document.getElementById('stationPanelFooter');
+            footer.innerHTML = '';
+            if (data.buttonLink && /^https?:\/\//i.test(data.buttonLink)) {
+                var a = document.createElement('a');
+                a.className = 'station-panel-button';
+                a.href = data.buttonLink;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                a.textContent = data.buttonText || (typeof stationButtonDefaultText !== 'undefined' ? stationButtonDefaultText : 'Read more');
+                footer.appendChild(a);
+            }
+
             document.getElementById('sidebarRoot').classList.add('showing-station');
+            document.getElementById('stationPanel').scrollTop = 0;
+            document.getElementById('sidebarRoot').scrollTop = 0;
+            refreshMapSize();
             return true;
         }
-        document.getElementById('stationPanelClose').addEventListener('click', function() {
+        document.getElementById('stationPanelClose').addEventListener('click', function () {
             document.getElementById('sidebarRoot').classList.remove('showing-station');
+            refreshMapSize();
         });
-        layer_RailwayStationJemberrailway_station_14.on('click', function(e) {
-            openStationPanel(e.layer.feature);
+        // The green panel opens for the points of YOUR hand-made layer(s), listed in
+        // stations.js under "panelLayerNames" (the "Arsitektur" layer by default).
+        // The automatic OpenStreetMap railway stations keep their normal small popup.
+        // The layers are found by name, so this keeps working after you re-export from QGIS.
+        var panelNames = (typeof panelLayerNames !== 'undefined') ? panelLayerNames : ['Arsitektur'];
+        var panelLayersFound = 0;
+        panelNames.forEach(function (layerName) {
+            var safe = String(layerName).replace(/[^\w]/g, '');   // same cleaning qgis2web does
+            var pattern = new RegExp('^layer_' + safe + '_\\d+$', 'i');
+            Object.keys(window).forEach(function (key) {
+                if (pattern.test(key) && window[key] && typeof window[key].on === 'function') {
+                    window[key].on('click', function (e) {
+                        openStationPanel(e.layer && e.layer.feature);
+                    });
+                    panelLayersFound++;
+                }
+            });
         });
-        layer_RailwayDisusedStationJemberdisusedrailway_station_11.on('click', function(e) {
-            openStationPanel(e.layer.feature);
-        });
+        if (panelLayersFound === 0) {
+            console.warn('Station panel: no layer found for ' + panelNames.join(', ') + '. Check panelLayerNames in stations.js.');
+        }
 
         var overlaysTree = [
-        {label: '<b>Active Network</b>',  selectAllCheckbox: true, children: [
-            {label: '<img src="legend/RailwayRailJemberrailway_rail_15.png" /> Active railway lines', layer: layer_RailwayRailJemberrailway_rail_15},
-            {label: '<img src="legend/RailwayStationJemberrailway_station_14.png" /> Active stations', layer: layer_RailwayStationJemberrailway_station_14},]},
-        {label: '<b>Historical Network</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: '<img src="legend/RailwayAbandonedJemberrailway_abandoned_13.png" /> Abandoned lines', layer: layer_RailwayAbandonedJemberrailway_abandoned_13},
-            {label: '<img src="legend/RailwayDisusedJemberrailway_disused_12.png" /> Disused lines', layer: layer_RailwayDisusedJemberrailway_disused_12},
-            {label: '<img src="legend/RailwayDisusedStationJemberdisusedrailway_station_11.png" /> Disused stations', layer: layer_RailwayDisusedStationJemberdisusedrailway_station_11},]},
-        {label: '<b>Historical Map Sheets</b>',  collapsed: true, selectAllCheckbox: true, children: [
-            {label: "Tanggul", layer: layer_Tanggul_10},
-            {label: "Kandangan", layer: layer_Kandangan_9},
-            {label: "Sukowono", layer: layer_Sukowono_8},
-            {label: "Bangsalsari", layer: layer_Bangsalsari_7},
-            {label: "Rambipuji", layer: layer_Rambipuji_6},
-            {label: "Arjasa", layer: layer_Arjasa_5},
-            {label: "Jember", layer: layer_Jember_4},
-            {label: "Tamansari", layer: layer_Tamansari_3},
-            {label: "Jubung", layer: layer_Jubung_2},]},
-            {label: "Besuki", layer: layer_Besuki_1},
+            {label: '<b>Arsitektur</b><br /><table><tr><td style="text-align: center;"><img src="legend/Arsitektur_15_Gereja0.png" /></td><td>Gereja</td></tr><tr><td style="text-align: center;"><img src="legend/Arsitektur_15_Kantor1.png" /></td><td>Kantor</td></tr><tr><td style="text-align: center;"><img src="legend/Arsitektur_15_Lainnya2.png" /></td><td>Lainnya</td></tr><tr><td style="text-align: center;"><img src="legend/Arsitektur_15_Pendidikan3.png" /></td><td>Pendidikan</td></tr><tr><td style="text-align: center;"><img src="legend/Arsitektur_15_Perkebunan4.png" /></td><td>Perkebunan</td></tr><tr><td style="text-align: center;"><img src="legend/Arsitektur_15_Rekreasi5.png" /></td><td>Rekreasi</td></tr><tr><td style="text-align: center;"><img src="legend/Arsitektur_15_Stasiun6.png" /></td><td>Stasiun</td></tr></table>', layer: layer_Arsitektur_15},
+        {label: '<b>Active Railway Structure</b>', collapsed: false, selectAllCheckbox: true, children: [
+            {label: '<img src="legend/JalurAktif_14.png" /> Jalur Aktif', layer: layer_JalurAktif_14},
+            {label: '<img src="legend/StasiunAktif_13.png" /> Stasiun Aktif', layer: layer_StasiunAktif_13},]},
+        {label: '<b>Historical Railway Structure</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: '<img src="legend/StasiunHistoris_12.png" /> Stasiun Historis', layer: layer_StasiunHistoris_12},
+            {label: '<img src="legend/RelHistoris_11.png" /> Rel Historis', layer: layer_RelHistoris_11},]},
+        {label: '<b>Detailed Historical map</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: "Besuki", layer: layer_Besuki_10},
+            {label: "Tanggul", layer: layer_Tanggul_9},
+            {label: "Kandangan", layer: layer_Kandangan_8},
+            {label: "Sukowono", layer: layer_Sukowono_7},
+            {label: "Bangsalsari", layer: layer_Bangsalsari_6},
+            {label: "Rambipuji", layer: layer_Rambipuji_5},
+            {label: "Arjasa", layer: layer_Arjasa_4},
+            {label: "Jember", layer: layer_Jember_3},
+            {label: "Tamansari", layer: layer_Tamansari_2},
+            {label: "Jubung", layer: layer_Jubung_1},]},
             {label: "OSM Standard", layer: layer_OSMStandard_0},]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
