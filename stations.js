@@ -62,7 +62,7 @@ var stationContent = {
 
 Press Enter twice to start a second paragraph. You can add a link like this: [Wikipedia](https://id.wikipedia.org/wiki/Stasiun_Rambipuji)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "https://id.wikipedia.org/wiki/Stasiun_Rambipuji",
+        buttonLink: "https://heyzine.com/flip-book/f4397f828f.html",
     },
 
     // ================= GEREJA =================
@@ -73,7 +73,7 @@ Press Enter twice to start a second paragraph. You can add a link like this: [Wi
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/6c8ae3f37b.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Gereja Katolik Paroki Santo Yohanes Penginjil": {
