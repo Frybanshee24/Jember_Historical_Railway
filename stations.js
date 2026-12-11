@@ -93,7 +93,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/a1cc37c98b.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
 
@@ -105,7 +105,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://online.fliphtml5.com/gbept/Flipbook-Museum-Stasiun-Bondowoso/",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
 
@@ -117,7 +117,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/f176beb662.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Kantor Pos Prajekan": {
@@ -127,7 +127,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/6806e953cc.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Kantor Pos Bondowoso": {
@@ -137,7 +137,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/6806e953cc.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Kantor Bupati Bondowoso": {
@@ -153,11 +153,11 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Pendapa Raden Bagus Assra Bupati": {
         title: "Pendapa Raden Bagus Assra Bupati",
         photo: "",   // e.g. "foto-stasiun/pendapa-raden-bagus-assra-bupati.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Pendapa Raden Bagus Assra Bupati here.
+        text: `Pendopo Raden Bagus Asra merupakan salah satu bangunan bersejarah yang berkaitan erat dengan perkembangan pemerintahan Kabupaten Bondowoso pada masa kolonial. Pembangunan pendopo baru pada tahun 1901 berlangsung pada masa pemerintahan Bupati K.R.T.A.A. Kertosoebroto Ismail (1891–1908), seiring dengan perkembangan tata ruang pemerintahan Bondowoso yang mengikuti pola tata kota kolonial. Menurut Olivier Johannes Raap, tata ruang pusat pemerintahan kolonial di Jawa menempatkan kediaman bupati di sisi utara alun-alun, kantor asisten residen di sisi selatan, masjid di sisi barat, dan penjara di sisi timur. Susunan tersebut memperlihatkan hubungan antara pendopo, rumah bupati, dan alun-alun sebagai bagian dari pusat pemerintahan.  Pembangunan pendopo pada 1901 juga diberitakan oleh Pangistu sebagai bagian dari perkembangan bangunan pemerintahan Bondowoso pada masa Bupati K.R.T.A.A. Kertosoebroto Ismail.
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://lynx-y3j972.my.canva.site/salinan-dari-tanpa-judul",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
 
@@ -169,7 +169,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/589c18c4c7.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "PTPN XII (Perkebunan Pancur Anggrek)": {
@@ -179,7 +179,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/42ce55039e.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Pabrik Gula Goenoengsari": {
@@ -189,7 +189,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/61aa19564d.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Pabrik Gula Tangarang": {
@@ -221,7 +221,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/9a770c4803.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Kolam Renang Rembangan": {
@@ -231,7 +231,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/560fc50ded.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Hotel Palm Bondowoso": {
@@ -241,7 +241,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/c9581ebba9.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "New Catimore Heritage": {
@@ -251,7 +251,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/13be9eef0a.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
 
