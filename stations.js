@@ -153,7 +153,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Pendapa Raden Bagus Assra Bupati": {
         title: "Pendapa Raden Bagus Assra Bupati",
         photo: "",   // e.g. "foto-stasiun/pendapa-raden-bagus-assra-bupati.jpg"  (leave "" for no photo yet)
-        text: `Pendopo Raden Bagus Asra merupakan salah satu bangunan bersejarah yang berkaitan erat dengan perkembangan pemerintahan Kabupaten Bondowoso pada masa kolonial. Pembangunan pendopo baru pada tahun 1901 berlangsung pada masa pemerintahan Bupati K.R.T.A.A. Kertosoebroto Ismail (1891–1908), seiring dengan perkembangan tata ruang pemerintahan Bondowoso yang mengikuti pola tata kota kolonial. Menurut Olivier Johannes Raap, tata ruang pusat pemerintahan kolonial di Jawa menempatkan kediaman bupati di sisi utara alun-alun, kantor asisten residen di sisi selatan, masjid di sisi barat, dan penjara di sisi timur. Susunan tersebut memperlihatkan hubungan antara pendopo, rumah bupati, dan alun-alun sebagai bagian dari pusat pemerintahan.  Pembangunan pendopo pada 1901 juga diberitakan oleh Pangistu sebagai bagian dari perkembangan bangunan pemerintahan Bondowoso pada masa Bupati K.R.T.A.A. Kertosoebroto Ismail.,
+        text: `Pendopo Raden Bagus Asra merupakan salah satu bangunan bersejarah yang berkaitan erat dengan perkembangan pemerintahan Kabupaten Bondowoso pada masa kolonial. Pembangunan pendopo baru pada tahun 1901 berlangsung pada masa pemerintahan Bupati K.R.T.A.A. Kertosoebroto Ismail (1891–1908), seiring dengan perkembangan tata ruang pemerintahan Bondowoso yang mengikuti pola tata kota kolonial. Menurut Olivier Johannes Raap, tata ruang pusat pemerintahan kolonial di Jawa menempatkan kediaman bupati di sisi utara alun-alun, kantor asisten residen di sisi selatan, masjid di sisi barat, dan penjara di sisi timur. Susunan tersebut memperlihatkan hubungan antara pendopo, rumah bupati, dan alun-alun sebagai bagian dari pusat pemerintahan.  Pembangunan pendopo pada 1901 juga diberitakan oleh Pangistu sebagai bagian dari perkembangan bangunan pemerintahan Bondowoso pada masa Bupati K.R.T.A.A. Kertosoebroto Ismail.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://lynx-y3j972.my.canva.site/salinan-dari-tanpa-judul",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
@@ -163,9 +163,9 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Pabrik Utama PDP Sumber Wadung": {
         title: "Pabrik Utama PDP Sumber Wadung",
         photo: "",   // e.g. "foto-stasiun/pabrik-utama-pdp-sumber-wadung.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Kantor Bupati Bondowoso here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Rumah Asap (Rookhuis) di Rubberfabriek Soember Wadoeng
+Rumah asap ini berukuran 12 × 29 meter dan dirancang pada 1948–1949 oleh Lindeteves untuk Koloniale Bank. Blueprint arsipnya masih tersimpan, lengkap dengan denah, potongan atap, dan detail saluran asap. Di bawah lantainya ada lima tungku bata. Tiap tungku tersambung ke dua saluran asap, dan di atasnya ada saluran udara yang ditutup pelat beton setebal 5 cm. Dengan susunan ini asap dari tungku dicampur udara dalam perbandingan yang bisa diatur, jadi lembaran karet diasapi tanpa terkena api langsung.
+Menurut Blueprint, pengasapan berlangsung empat hari. Dua kamar diisi tiap hari, masing-masing 1.500 kg lembaran, dan hasilnya menjadi karet mutu RSS (Ribbed Smoked Sheet). Lebih dari tujuh puluh tahun kemudian rumah asap ini masih bekerja. Cerobong bersungkup masih berjajar di bubungan atapnya, rel lori masih membentang di depannya, dan pintu-pintu kamarnya kini dicat kuning, biru, merah, dan hijau.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/589c18c4c7.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
