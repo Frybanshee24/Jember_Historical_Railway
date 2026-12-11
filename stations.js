@@ -87,9 +87,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "GKJW rejoagung": {
         title: "GKJW rejoagung",
         photo: "",   // e.g. "foto-stasiun/gkjw-rejoagung.jpg"  (leave "" for no photo yet)
-        text: `Write the description of GKJW rejoagung here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `GKJW Jemaat Rejoagung merupakan salah satu gereja bersejarah di Kabupaten Jember yang memiliki keterkaitan erat dengan sejarah terbentuknya Desa Rejoagung. Sejarahnya bermula pada tahun 1907, ketika tujuh keluarga dari Desa Kertorejo, Kabupaten Jombang, datang untuk membuka kawasan hutan yang kemudian berkembang menjadi permukiman. Seiring bertambahnya jumlah penduduk, kegiatan peribadatan mulai dilaksanakan secara bergiliran di rumah warga. Pada tahun 1913, jemaat mulai membangun tempat ibadah sederhana sebagai pusat kegiatan keagamaan masyarakat.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/a1cc37c98b.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
@@ -164,11 +162,10 @@ Menurut Blueprint, pengasapan berlangsung empat hari. Dua kamar diisi tiap hari,
     "PTPN XII (Perkebunan Pancur Anggrek)": {
         title: "PTPN XII (Perkebunan Pancur Anggrek)",
         photo: "",   // e.g. "foto-stasiun/ptpn-xii-perkebunan-pancur-anggrek.jpg"  (leave "" for no photo yet)
-        text: `Write the description of PTPN XII (Perkebunan Pancur Anggrek) here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Pabrik Kopi Pancur Angkrek di Bondowoso merupakan bagian dari sejarah panjang industri perkebunan kopi sejak era kolonial Hindia Belanda. Awalnya dikelola oleh perusahaan swasta Belanda, N.V. Maatschappij van Landen Pantjoer Angkrek dengan komoditas utama kopi Arabika, pabrik ini dinasionalisasi pemerintah Indonesia pada tahun 1957.
+Sejak saat itu, mengalami reorganisasi mulai dari PPN, PNP XXIII, PTPN XII pada 1996, hingga berada di bawah naungan PT Perkebunan Nusantara I Regional 5 tahun 2023. Perjalanan panjang tersebut menjadikan Pancur Angkrek sebagai saksi sejarah perkembangan perkebunan kopi yang ada di Bondowoso`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "https://heyzine.com/flip-book/42ce55039e.html",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/f8c7be6501.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Pabrik Gula Goenoengsari": {
@@ -204,9 +201,7 @@ Hingga saat ini, Kebon Agung masih dimanfaatkan sebagai tempat rekreasi dan kegi
     "Pemandian Tasnan": {
         title: "Pemandian Tasnan",
         photo: "",   // e.g. "foto-stasiun/pemandian-tasnan.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Pemandian Tasnan here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Pemandian Tasnan merupakan salah satu wisata alam di Desa Taman, Kecamatan Grujugan, Kabupaten Bondowoso, yang telah dikenal sejak masa kolonial Belanda. Pada masa dahulu, pemandian ini dimanfaatkan sebagai tempat peristirahatan dan rekreasi orang-orang Belanda karena memiliki sumber mata air alami serta lingkungan yang sejuk dan rindang. Seiring perkembangan zaman, Pemandian Tasnan mengalami perubahan fungsi menjadi objek wisata yang terbuka untuk masyarakat umum. Saat ini, kawasan tersebut telah dilengkapi berbagai fasilitas, seperti kolam renang, gazebo, musala, dan kantin. Meskipun telah mengalami pembaruan, Pemandian Tasnan tetap mempertahankan suasana alam yang menjadi daya tarik utamanya.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/9a770c4803.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
@@ -214,9 +209,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Kolam Renang Rembangan": {
         title: "Kolam Renang Rembangan",
         photo: "",   // e.g. "foto-stasiun/kolam-renang-rembangan.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Kolam Renang Rembangan here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Kolam Renang Rembangan di Jember berawal dari kawasan dataran tinggi yang semula dikenal sebagai peternakan modern milik keluarga Hofstede dengan kandang bersih dan teknologi pemerahan susu, sebelum dibangunnya kolam renang pada tahun 1938. Letaknya yang berada di kawasan pegunungan dengan udara sejuk dan pemandangan indah.menjadikannya tempat peristirahatan yang tenang jauh dari hiruk-pikuk kota, sekaligus menjawab kebutuhan pemandian dan rekreasi bagi masyarakat Eropa serta anak-anak di Jember. Seiring berkembangnya fasilitas seperti penginapan (badhotel), restoran, dan bungalow, kawasan ini mendapat julukan Selecta van het Oosten dan ramai dikunjungi pada akhir pekan maupun hari Minggu. Pada masa kolonial, kolam renang dan kawasan Rembangan menjadi pusat berbagai kegiatan olahraga, pendidikan, dan sosial, mulai dari perlombaan renang yang diadakan Djemberche Sport Vereeniging (DSV) termasuk penggalangan dana Spitfire pada 1940 hingga kunjungan murid setelah ujian, serta kunjungan rombongan Gubernur Jenderal dan pertemuan Asosiasi Mantan Petani. Sampai kini, keberadaannya tetap terawat sebagai salah satu jejak wisata sejarah di Jember yang memadukan nuansa alam dataran tinggi dengan kisah masa lalu.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/admin/view?n=f0e7283684e62691c70d663a6cc2908c1af83b84.pdf&adminKey=cd4007530ad17f1d#page/1",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
@@ -243,11 +236,9 @@ Pada 18 Maret 1989, bangunan ini mulai beroperasi sebagai Hotel Palm. Seiring be
     "SMP Negeri 10 Jember": {
         title: "SMP Negeri 10 Jember",
         photo: "",   // e.g. "foto-stasiun/smp-negeri-10-jember.jpg"  (leave "" for no photo yet)
-        text: `Write the description of SMP Negeri 10 Jember here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Gedung baru sekolah Meer Uitgebreid Lager Onderwijs (MULO) di Jember diresmikan pada Sabtu pagi, 6 Januari 1940. Peristiwa ini diberitakan pada surat kabar De Indische Courant edisi 9 Januari 1940 dengan judul “Opening nieuw Mulo-gebouw”. Berdasarkan berita tersebut, upacara peresmian sekolah MULO bertempat di gedung sekolah baru yang berlokasi di Hospitaalweg.1 Hospitaalweg yaitu nama jalan pada masa kolonial, yang sekarang dikenal sebagai Jalan Nusa Indah, Jember. `,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/e32c0aca3a.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
 
@@ -255,9 +246,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Menara Air Pasar Tanjung": {
         title: "Menara Air Pasar Tanjung",
         photo: "",   // e.g. "foto-stasiun/menara-air-pasar-tanjung.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Menara Air Pasar Tanjung here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Menara Air Pasar Tanjung atau dikenal dengan nama Watertoren te Djember merupakan salah satu bangunan bersejarah peninggalan kolonial Belanda yang terletak di kawasan Pasar Tanjung, Jember. Dibangun pada 1931 mulai digunakan pada 1 November 1931, dan di resmikan 1932 menara ini menjadi bagian penting dari pembangunan sistem penyediaan air bersih bagi masyarakat Jember pada masa itu. Kini, meskipun tidak lagi berfungsi sebagai penampung air, bangunan ini tetap berdiri kokoh sebagai saksi bisu perjalanan sejarah kota. Di balik bentuknya yang sederhana dan menjulang, tersimpan kisah tentang masa lalu, perubahan zaman, serta kehidupan masyarakat yang terus bergerak. Sebab, sejarah tidak selalu hadir dalam lembaran buku, terkadang ia tetap tinggal dalam bangunan tua yang diam-diam menjaga ingatan sebuah kota. PPID Kabupaten Jember`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://online.fliphtml5.com/Akhdan_Akbari/menara-air-pasar-tanjung-jember-aQMu/",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
