@@ -163,9 +163,9 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Pabrik Utama PDP Sumber Wadung": {
         title: "Pabrik Utama PDP Sumber Wadung",
         photo: "",   // e.g. "foto-stasiun/pabrik-utama-pdp-sumber-wadung.jpg"  (leave "" for no photo yet)
-        text: `Rumah Asap (Rookhuis) di Rubberfabriek Soember Wadoeng
-Rumah asap ini berukuran 12 × 29 meter dan dirancang pada 1948–1949 oleh Lindeteves untuk Koloniale Bank. Blueprint arsipnya masih tersimpan, lengkap dengan denah, potongan atap, dan detail saluran asap. Di bawah lantainya ada lima tungku bata. Tiap tungku tersambung ke dua saluran asap, dan di atasnya ada saluran udara yang ditutup pelat beton setebal 5 cm. Dengan susunan ini asap dari tungku dicampur udara dalam perbandingan yang bisa diatur, jadi lembaran karet diasapi tanpa terkena api langsung.
-Menurut Blueprint, pengasapan berlangsung empat hari. Dua kamar diisi tiap hari, masing-masing 1.500 kg lembaran, dan hasilnya menjadi karet mutu RSS (Ribbed Smoked Sheet). Lebih dari tujuh puluh tahun kemudian rumah asap ini masih bekerja. Cerobong bersungkup masih berjajar di bubungan atapnya, rel lori masih membentang di depannya, dan pintu-pintu kamarnya kini dicat kuning, biru, merah, dan hijau.`,
+        text: `Write the description of Kantor Bupati Bondowoso here.
+
+Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/589c18c4c7.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
