@@ -272,7 +272,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://online.fliphtml5.com/Akhdan_Akbari/menara-air-pasar-tanjung-jember-aQMu/",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
 };
