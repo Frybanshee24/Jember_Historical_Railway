@@ -205,11 +205,10 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Pemandian Kebon Agung": {
         title: "Pemandian Kebon Agung",
         photo: "",   // e.g. "foto-stasiun/pemandian-kebon-agung.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Pemandian Kebon Agung here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Hotel dan Pemandian Kebon Agung merupakan salah satu tempat rekreasi di Kabupaten Jember yang memiliki perjalanan sejarah cukup panjang. Jejak keberadaan tempat pemandian di kawasan Gebang telah ditemukan dalam surat kabar De Indische Courant tahun 1931. Seiring berjalannya waktu, kawasan ini berkembang menjadi tempat yang tidak hanya dimanfaatkan untuk berenang, tetapi juga menyediakan fasilitas penginapan dan ruang pertemuan. Dokumentasi foto dari tahun 1961 hingga sekitar 1970-an turut memperlihatkan keberadaan Hotel dan Pemandian Kebon Agung sebagai bagian dari kehidupan masyarakat Jember.
+Hingga saat ini, Kebon Agung masih dimanfaatkan sebagai tempat rekreasi dan kegiatan masyarakat. Kolam renangnya menjadi salah satu fasilitas yang digunakan oleh pengunjung umum, murid sekolah, maupun klub renang. Selain itu, keberadaan kawasan ini juga memberikan ruang bagi masyarakat untuk menjalankan kegiatan ekonomi melalui aktivitas perdagangan. Meskipun sejumlah fasilitas telah mengalami perbaikan dan perubahan, Kebon Agung tetap menjadi salah satu tempat yang menyimpan kenangan serta bagian dari perjalanan pariwisata lokal Jember.`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/752863f6fd.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Pemandian Tasnan": {
