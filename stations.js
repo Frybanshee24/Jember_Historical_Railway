@@ -69,9 +69,7 @@ Press Enter twice to start a second paragraph. You can add a link like this: [Wi
     "Gereja Katolik Paroki Santo Yusup": {
         title: "Gereja Katolik Paroki Santo Yusup",
         photo: "",   // e.g. "foto-stasiun/gereja-katolik-paroki-santo-yusup.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Gereja Katolik Paroki Santo Yusup here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Berdiri sejak masa kolonial, Gereja Katolik Santo Yohanes Penginjil menjadi saksi perjalanan iman dan perkembangan umat Katolik di Bondowoso. Temukan kisah sejarahnya dalam setiap sudut bangunan gereja yang bersejarah.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/6c8ae3f37b.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
@@ -83,7 +81,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/113b0530d4.html cek rek",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "GKJW rejoagung": {
@@ -113,19 +111,16 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Kantor Pos Jember": {
         title: "Kantor Pos Jember",
         photo: "",   // e.g. "foto-stasiun/kantor-pos-jember.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Kantor Pos Jember here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Kantor Pos Jember merupakan salah satu bangunan bersejarah yang memiliki peran penting dalam perkembangan komunikasi dan pelayanan masyarakat di Kabupaten Jember. Keberadaannya berkaitan dengan perkembangan administrasi pemerintahan dan sistem komunikasi pada masa kolonial Belanda, ketika layanan pos menjadi sarana utama untuk mengirim surat, dokumen, serta informasi antardaerah. Seiring berkembangnya Kota Jember sebagai pusat perdagangan dan perkebunan, keberadaan kantor pos semakin dibutuhkan untuk menunjang aktivitas ekonomi, pemerintahan, dan kehidupan sosial masyarakat.
+Setelah Indonesia merdeka, Kantor Pos Jember terus mengalami perkembangan dan menjadi bagian dari layanan pos nasional yang dikelola oleh PT Pos Indonesia. Fungsinya tidak lagi terbatas pada pengiriman surat, tetapi juga berkembang mencakup pengiriman paket, layanan keuangan, serta berbagai kebutuhan administrasi masyarakat. Hingga saat ini, Kantor Pos Jember menjadi salah satu saksi perjalanan sejarah perkembangan komunikasi di Jember sekaligus bukti perubahan pelayanan publik dari masa kolonial hingga era modern.`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "https://heyzine.com/flip-book/f176beb662.html",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/flip-book/70fce16f56.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Kantor Pos Prajekan": {
         title: "Kantor Pos Prajekan",
         photo: "",   // e.g. "foto-stasiun/kantor-pos-prajekan.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Kantor Pos Prajekan here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Bangunan bersejarah menyimpan cerita panjang tentang perkembangan komunikasi pada masa kolonial. Kantor Pos Bondowoso dan Kantor Pos Pembantu Prajekan menjadi dua jejak sejarah yang memperlihatkan perjalanan pelayanan pos di wilayah Bondowoso. Melalui foto arsip, surat kabar, dan dokumentasi bangunan masa kini, flipbook ini mengajak pembaca mengenal sejarah kedua kantor pos, keterkaitannya dengan aktivitas masyarakat, serta hubungannya dengan perkembangan industri gula di Prajekan. Tidak hanya menjadi pengingat masa lalu, kedua bangunan tersebut juga menyimpan potensi sebagai warisan sejarah lokal yang menarik untuk diperkenalkan dan dikembangkan menjadi wisata sejarah.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/6806e953cc.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
@@ -133,9 +128,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Kantor Pos Bondowoso": {
         title: "Kantor Pos Bondowoso",
         photo: "",   // e.g. "foto-stasiun/kantor-pos-bondowoso.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Kantor Pos Bondowoso here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Bangunan bersejarah menyimpan cerita panjang tentang perkembangan komunikasi pada masa kolonial. Kantor Pos Bondowoso dan Kantor Pos Pembantu Prajekan menjadi dua jejak sejarah yang memperlihatkan perjalanan pelayanan pos di wilayah Bondowoso. Melalui foto arsip, surat kabar, dan dokumentasi bangunan masa kini, flipbook ini mengajak pembaca mengenal sejarah kedua kantor pos, keterkaitannya dengan aktivitas masyarakat, serta hubungannya dengan perkembangan industri gula di Prajekan. Tidak hanya menjadi pengingat masa lalu, kedua bangunan tersebut juga menyimpan potensi sebagai warisan sejarah lokal yang menarik untuk diperkenalkan dan dikembangkan menjadi wisata sejarah.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/6806e953cc.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
@@ -143,11 +136,9 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Kantor Bupati Bondowoso": {
         title: "Kantor Bupati Bondowoso",
         photo: "",   // e.g. "foto-stasiun/kantor-bupati-bondowoso.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Kantor Bupati Bondowoso here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Rumah Asisten Residen Besuki merupakan bangunan peninggalan kolonial Belanda yang dahulu digunakan sebagai kediaman sekaligus tempat menjalankan tugas Asisten Residen Besuki. Seiring perkembangan pemerintahan dan perubahan administrasi wilayah, bangunan ini kemudian beralih fungsi menjadi Kantor Bupati Bondowoso. Perubahan fungsi tersebut menjadi bukti bahwa bangunan bersejarah tidak hanya menyimpan jejak pemerintahan kolonial, tetapi juga menjadi bagian dari perjalanan pemerintahan daerah setelah masa kolonial.`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://www.canva.com/design/DAHc2Mbwhws/K0lFMwILAqzd7fNOEYpnMA/edit",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Pendapa Raden Bagus Assra Bupati": {
@@ -183,9 +174,8 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Pabrik Gula Goenoengsari": {
         title: "Pabrik Gula Goenoengsari",
         photo: "",   // e.g. "foto-stasiun/pabrik-gula-goenoengsari.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Pabrik Gula Goenoengsari here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Rumah Dinas Tipe B merupakan salah satu bangunan peninggalan Pabrik Gula Gunungsari yang berada di Kecamatan Kencong, Kabupaten Jember, Jawa Timur. Kawasan perumahan PG Gunungsari telah terdokumentasi dalam arsip foto pembangunan tahun 1926-1927. Rumah ini dahulu diperuntukkan bagi pejabat HT/HTO (Hoofd Tuin Opziener), yaitu kepala pengawas tanaman atau kebun yang bertugas mengawasi kegiatan perkebunan dan mengoordinasikan pekerjaan pengawasan kebun. Dalam struktur perkebunan, jabatan HT/HTO berada di bawah CA (Chef Aanplant) dan di atas Sinder.
+Saat ini, Rumah Dinas Tipe B sudah tidak digunakan sebagai tempat tinggal dan kondisinya kurang terawat. Meskipun demikian, bangunan ini masih memperlihatkan beberapa bentuk aslinya, terutama pada bagian atap, pintu, dan jendela. Keberadaannya menjadi bukti peninggalan kolonial yang menggambarkan pembagian jabatan dan fasilitas tempat`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/61aa19564d.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
@@ -193,11 +183,11 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "Pabrik Gula Tangarang": {
         title: "Pabrik Gula Tangarang",
         photo: "",   // e.g. "foto-stasiun/pabrik-gula-tangarang.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Pabrik Gula Tangarang here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `         KOMPI 3 BATALYON B merupakan bangunan markas Brimob diwilayah Bondowoso. Wilayah ini pada masa kolonial merupakan wilayah Pabrik Gula Tenggaran. Dimana di wilayah tersebut masih bisa ditemukan beberapa peninggalan Pabrik Gula Tenggaran, namun bentuk asli dari pabrik gula sudah tidak ada. 
+        Beberapa peninggalan yang masih bisa dilihat di Brimob yaitu corong asap, rel kereta, kolam pendinginan limbah, saluran irigasi/limbah, rumah manajer pabrik (hanya tinggal struktur bangunan berupa tembok dan atapnya sudah tidak ada), rumah pekerja
+`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://canva.link/js8s4fa5w8n3o80",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
 
@@ -228,15 +218,14 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
 
 Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
         buttonText: "Baca lebih Lanjut",
-        buttonLink: "https://heyzine.com/flip-book/560fc50ded.html",   // paste a link starting with https:// to show the button; leave "" to hide it
+        buttonLink: "https://heyzine.com/admin/view?n=f0e7283684e62691c70d663a6cc2908c1af83b84.pdf&adminKey=cd4007530ad17f1d#page/1",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
 
     "Hotel Palm Bondowoso": {
         title: "Hotel Palm Bondowoso",
         photo: "",   // e.g. "foto-stasiun/hotel-palm-bondowoso.jpg"  (leave "" for no photo yet)
-        text: `Write the description of Hotel Palm Bondowoso here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Hotel Palm merupakan salah satu bangunan lama yang berada di pusat Kota Bondowoso. Sebelum digunakan sebagai hotel, bangunan ini bernama Palm House yang diperkirakan merupakan rumah tinggal keluarga seorang dokter Belanda yang bertugas di Bondowoso sekitar tahun 1930. Bangunannya masih memperlihatkan ciri arsitektur kolonial, seperti bentuk fasad yang simetris, jendela berukuran besar, dan beberapa detail klasik. 
+Pada 18 Maret 1989, bangunan ini mulai beroperasi sebagai Hotel Palm. Seiring berjalannya waktu, bangunan mengalami beberapa perubahan dan renovasi untuk menyesuaikan fungsinya sebagai hotel. Meskipun demikian, karakter bangunan lamanya masih dapat dilihat hingga sekarang.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/c9581ebba9.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
@@ -244,9 +233,7 @@ Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wiki
     "New Catimore Heritage": {
         title: "New Catimore Heritage",
         photo: "",   // e.g. "foto-stasiun/new-catimore-heritage.jpg"  (leave "" for no photo yet)
-        text: `Write the description of New Catimore Heritage here.
-
-Press Enter twice for a new paragraph. Link example: [Wikipedia](https://id.wikipedia.org)`,
+        text: `Pada masa kolonial Belanda, Loji Blawan ini digunakan sebagai tempat tinggal administratur perkebunan kopi.  Keberadaan bangunan tersebut tidak dapat dilepaskan dari perkembangan perkebunan kopi Blawan. Perkebunan ini mulai ditanami kopi Arabika pada 1894 dan pada awalnya berada di bawah pengelolaan perusahaan perkebunan Belanda, David Birnie Administratie Kantoor (DBAK). Setelah Indonesia merdeka, bangunan Loji Blawan tidak langsung berubah menjadi penginapan. Bangunan tersebut mengalami perubahan fungsi menjadi rumah tinggal administratur perkebunan. pada 2010 bangunan ini dimanfaatkan sebagai penginapan wisata dengan nama Catimor Homestay atau Catimor Heritage 1894 Hotel & Resto. Bangunan ini menjadi salah satu daya tarik wisata sejarah di kawasan Perkebunan Blawan karena masih mempertahankan karakter bangunan peninggalan masa kolonial Belanda.`,
         buttonText: "Baca lebih Lanjut",
         buttonLink: "https://heyzine.com/flip-book/13be9eef0a.html",   // paste a link starting with https:// to show the button; leave "" to hide it
     },
